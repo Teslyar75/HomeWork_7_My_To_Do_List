@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Видалити завдання - Планувальник задач</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .confirm-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        .warning-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #dc3545;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        .task-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .task-info p {
+            margin: 10px 0;
+            font-size: 1.1em;
+            color: #333;
+        }
+        
+        .task-info strong {
+            color: #667eea;
+        }
+        
+        .warning-text {
+            color: #666;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .confirm-card {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="confirm-card">
+            <div class="warning-icon">⚠️</div>
+            <h1>Підтвердження видалення</h1>
+            
+            <div class="task-info">
+                <p><strong>Назва:</strong> {{ task.title }}</p>
+                <p><strong>Час:</strong> {{ task.time|time:"H:i" }}</p>
+                <p><strong>Категорія:</strong> {{ task.get_category_display }}</p>
+                <p><strong>Статус:</strong> 
+                    {% if task.completed %}
+                        <span style="color: #28a745;">✓ Виконано</span>
+                    {% else %}
+                        <span style="color: #ff9800;">○ Очікує</span>
+                    {% endif %}
+                </p>
+            </div>
+            
+            <p class="warning-text">
+                Ви впевнені, що хочете видалити це завдання?<br>
+                Цю дію неможливо скасувати.
+            </p>
+            
+            <form method="post">
+                {% csrf_token %}
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-danger">🗑️ Так, видалити</button>
+                    <a href="{% url 'planner:task_list' %}" class="btn btn-secondary">↩ Скасувати</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
